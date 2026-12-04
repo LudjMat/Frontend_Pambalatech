@@ -7,28 +7,33 @@
         <v-row>
           <v-col cols="12">
             <v-row>
-              <v-col cols="12" sm="6'">
+              <v-col class="text-center" cols="12" sm="6">
                 <h1 class="title1">Pambalatech</h1>
                 <p class="par1">Aqui encontras as melhores opções de <br> produtos electrônicos de <br>segunda mão.</p>
                 <v-btn class="text-none mt-8 btn1 rounded-pill" size="x-large" variant="flat" >
                   Comprar <v-icon icon="mdi mdi-arrow-right-circle" ></v-icon>
                 </v-btn>
               </v-col>
-              <v-col cols="12" sm="6">
-                <v-img src="../../img/logo_pambalatech_fundo_branco.png" class="
+              <v-col cols="12" sm="4">
+                <v-img :src="laptopImage" class="
                 imag"></v-img>
               </v-col>
             </v-row>
-            <hr>
+            <hr class="mt-2">
             <v-col>
               <v-col cols="12" sm="12">
                 <v-card flat class="category mb-2">
-                  <v-card-title class="subt">Categorias</v-card-title>
-                  <v-btn class="rounded-pill btn2 ga-1">Mais <v-icon></v-icon icon='mdi mdi-arrow-right-circle'></v-btn>
+                  <v-card-title class="subt text-center">Categorias</v-card-title>
+                  <v-btn class="rounded-pill btn2 ga-1">Mais <v-icon icon='mdi mdi-arrow-right-circle'></v-icon></v-btn>
                 </v-card>
                 <V-card flat>
                   <v-tabs v-model="tab" color="#c07d33" align-tabs="center" class="mt-4">
-                    2
+                    <v-tabs :value="1">
+                      <v-btn class="text-none rounded-pill mr-2 btn3">Telemóveis</v-btn>
+                    </v-tabs>
+                    <v-tabs :value="1">
+                      <v-btn class="text-none rounded-pill mr-2 btn3">Computadores</v-btn>
+                    </v-tabs>
                     <v-tabs :value="1">
                       <v-btn class="text-none rounded-pill mr-2 btn3">Smartwatches</v-btn>
                     </v-tabs>
@@ -40,7 +45,27 @@
                     </v-tabs>
                   </v-tabs>
                 </V-card>
-
+              </v-col>
+              <v-col cols="12" sm="12">
+                <v-card flat class="category mb-2">
+                  <v-card-title class="subt text-center">Novidades</v-card-title>
+                  <v-btn class="rounded-pill btn2 ga-1">Mais <v-icon icon='mdi mdi-arrow-right-circle'></v-icon></v-btn>
+                </v-card>
+                <v-row justify="center">
+                  <v-col cols="12" sm="10">
+                    <v-row cols="12" sm="3" v-for="(popular, i) in populars" :key="i">
+                      <v-hover v-slot="{isHovering, props}">
+                        <v-card class="mx-auto" color="grey-lighten-4" max-width="600" v-bind="props">
+                          <v-img :aspect-ratio="16 /9" cover :src="laptopImage">
+                            <v-expand-transition>
+                              <div v-if="isHovering" class="d-flex transition-fast-in-fast-out bg-red-lighten v-card--reveal" style="height: 100%;"></div>
+                            </v-expand-transition>
+                          </v-img>
+                        </v-card>
+                      </v-hover>
+                    </v-row>
+                  </v-col>
+                </v-row>
               </v-col>
             </v-col>
           </v-col>
@@ -56,6 +81,8 @@ import Menu from '../../components/menu/Menu.vue'
 import MenuUser from '../../components/menu/MenuUser.vue'
 import Footer from '../../components/footer.vue'
 import {ref} from 'vue'
+import laptopImage from '../../img/laptop.jpg'
+
 const tab=ref('')
 </script>
 <style scoped>
@@ -87,7 +114,7 @@ const tab=ref('')
 .subt{
   color: #c07d33;
   font-weight: bold;
-  margin-left: 500px;
+  margin-left: 600px;
   font-size: 24px;
 }
 .category{
@@ -103,5 +130,36 @@ const tab=ref('')
 .btn3{
   background-color: #2c3e50;
   color: #fff;
+}
+.subt2{
+  color: #c07d33;
+}
+/* .v-card.card1{
+  transition: opacity 0.4s ease-in-out;
+}
+.v-card-card1:not(.on-hover){
+  opacity: 0.6;
+} */
+.show-btns{
+  color: #f3f4f6 !important;
+}
+.top{
+  margin-top: 100%;
+  margin-left: 20px;
+}
+.v-card--reveal{
+  align-items: end;
+  bottom: 0;
+  justify-content: start;
+  opacity: 0.9;
+  position: absolute;
+  width: 100%;
+}
+.ligne1{
+  margin-top: 150px;
+}
+.ligne2{
+  margin-top: 10px;
+  padding: 0 250px 0 250px;
 }
 </style>

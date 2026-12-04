@@ -33,7 +33,7 @@
         <v-btn class="text-none expl mr-8 rounded-pill " size='x-large' variant="flat" v-bind="props">Sobre</v-btn>
       </template>
     </v-menu>
-     <v-text-field class="mr-8" rounded style="border: 1px solid black;" density="compact" variant="solo" label="Procurar produtos" append-inner-icon="mdi-magnify" single-line hide-details flat></v-text-field>
+     <v-text-field class="mr-8 rounded-pill" rounded style="border: 1px solid black;" density="compact" variant="solo" label="Procurar produtos" append-inner-icon="mdi-magnify" single-line hide-details flat></v-text-field>
     <v-menu transition="slide-x-transition">
       <template v-slot:activator="{props}">
         <v-btn class="text-none expl mr-8 btn1 " size='x-large' variant="flat" 
