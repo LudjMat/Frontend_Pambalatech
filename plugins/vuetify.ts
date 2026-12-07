@@ -5,7 +5,8 @@
 // import this after install `@mdi/font` package
 import '@mdi/font/css/materialdesignicons.css'
 // import { defineNuxtPlugin } from '#app'
-
+// import 'material-design-icons-iconfont/dist/material-design-icons.css'
+import '@fortawesome/fontawesome-free/css?all.css'
 import 'vuetify/styles';
 import { createVuetify } from 'vuetify'
 import { md3 } from 'vuetify/blueprints'
@@ -21,7 +22,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     components,
     directives,
     icons:{
-      defaultSet: 'mdi'
+      defaultSet: 'fa' || 'mdi'
     }
   })
   nuxtApp.vueApp.use(vuetify)

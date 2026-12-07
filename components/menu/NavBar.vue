@@ -5,7 +5,7 @@
       </v-app-bar-nav-icon>
     </template>
     <v-container style=" background-color: #999; width: 50px; height: 50px; border-radius: 100%;" >
-      <v-img src="../../img/logo_pambalatech_fundo_branco.png"></v-img>
+      <v-img src="../../public/img/logo_pambalatech_fundo_preto.png"></v-img>
     </v-container>
     <v-spacer></v-spacer>
     <v-text-field style="border: 1px solid black;" density="compact" variant="solo" label="Procurar produtos" append-inner-icon="mdi-magnify" single-line hide-details flat></v-text-field>

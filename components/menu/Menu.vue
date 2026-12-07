@@ -10,7 +10,7 @@
       <v-btn>Sobre</v-btn>
       <v-card-text>
         <v-text-field rounded h-25:loading="loading"
-        append-inner-icon="mdi-magnify"
+3        append-inner-icon="mdi-magnify"
         density="compact"
         label=""
         variant="solo"

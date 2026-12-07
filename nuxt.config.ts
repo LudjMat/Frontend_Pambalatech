@@ -6,6 +6,7 @@ export default defineNuxtConfig({
   modules: [
     'vuetify-nuxt-module',
     '@vite-pwa/nuxt',
+    '@nuxtjs/tailwindcss'
   ],
 
   css: [
