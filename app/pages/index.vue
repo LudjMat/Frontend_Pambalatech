@@ -6,7 +6,7 @@
       <v-container fluid>
         <v-row>
           <v-col cols="12">
-            <v-row>
+            <v-row style="height: 400px;" class="d-flex items-center justify-around">
               <v-col class="text-center" cols="12" sm="6">
                 <h1 class="title1">Pambalatech</h1>
                 <p class="par1">Aqui encontras as melhores opções de <br> produtos electrônicos de <br>segunda mão.</p>
@@ -14,9 +14,9 @@
                   Comprar <v-icon icon="mdi mdi-arrow-right-circle" ></v-icon>
                 </v-btn>
               </v-col>
-              <v-col cols="12" sm="4">
+              <v-col cols="12" sm="3">
                 <v-img src="/img/laptop.jpg"
-                  alt="Computador portátil" cover class="img" height="300"></v-img>
+                  alt="Computador portátil" cover class="img" height="300" width="100%"></v-img>
               </v-col>
             </v-row>
             <hr class="mt-2">
@@ -46,25 +46,43 @@
                   </v-tabs>
                 </V-card>
               </v-col>
-              <v-col cols="12" sm="12">
+              <v-col cols="12" sm="12" v-for="card in cardList" :key="card.id">
                 <v-card flat class="category mb-2">
-                  <v-card-title class="subt text-center">Novidades</v-card-title>
+                  <v-card-title class="subt text-center">{{card.title}}</v-card-title>
                   <v-btn class="rounded-pill btn2 ga-1">Mais <v-icon icon='mdi mdi-arrow-right-circle'></v-icon></v-btn>
                 </v-card>
                 <v-row justify="center">
-                  <v-col cols="12" sm="10">
-                    <v-row cols="12" sm="3" v-for="(popular, i) in populars" :key="i">
-                      <v-hover v-slot="{isHovering, props}">
-                        <v-card class="mx-auto" color="grey-lighten-4" max-width="600" v-bind="props">
-                          <v-img  :src="popular.image"
-                          :aspect-ratio="16 / 9"
-                          cover>                      <v-expand-transition>
-                              <div v-if="isHovering" class="d-flex transition-fast-in-fast-out bg-red-lighten v-card--reveal" style="height: 100%;"></div>
-                            </v-expand-transition>
-                          </v-img>
+                  <v-col v-for="popular in populars.slice(0, card.limit)" :key="popular.id"
+                    cols="12" sm="6" md="3">
+                    <v-hover v-slot="{ isHovering, props }">
+                      <v-card
+                        v-bind="props"
+                        class="mx-auto"
+                        color=""
+                        max-width="400"
+                      >
+                        <v-img
+                          :src="popular.image"
+                          :aspect-ratio="10 / 9"
+                          cover
+                          style="border: 1px solid black; border-radius: 5px;"
+                        >
+                        </v-img>
+
+                        <v-card-title>
+                          {{ popular.name }}
+                        </v-card-title>
+                        <v-card-subtitle>
+                          {{ popular.description }}
+                        </v-card-subtitle>
+                        <v-card-text>
+                          {{popular.price}}
+                        </v-card-text>
+                        <v-card class="d-flex justify-center align-center">
+                          <v-btn class="mb-4 rounded-pill text-black" style="border: 1px solid black;" color="#059669">Comprar</v-btn>
                         </v-card>
-                      </v-hover>
-                    </v-row>
+                      </v-card>
+                    </v-hover>
                   </v-col>
                 </v-row>
               </v-col>
@@ -77,11 +95,12 @@
   <Footer/>
 </template>
 
-<<script setup>
+<script setup>
 import { ref } from 'vue'
 
 import MenuUser from '../../components/menu/MenuUser.vue'
 import Footer from '../../components/footer.vue'
+import {cardList} from '../../utils/cardTitle.ts'
 
 const tab = ref('telemoveis')
 
@@ -89,17 +108,59 @@ const populars = ref([
   {
     id: 1,
     name: 'Laptop',
-    image: '/img/laptop.jpg'
+    image: '/img/laptop.jpg',
+    description: 'Descrição',
+    price: 'Preço'
   },
   {
     id: 2,
     name: 'Computador',
-    image: '/img/laptop.jpg'
+    image: '/img/laptop.jpg',
+    description: 'Descrição',
+    price: 'Preço'
   },
   {
     id: 3,
     name: 'Smartphone',
-    image: '/img/laptop.jpg'
+    image: '/img/laptop.jpg',
+    description: 'Descrição',
+    price: 'Preço'
+  },
+  {
+    id: 4,
+    name: 'Smartphone',
+    image: '/img/laptop.jpg',
+    description: 'Descrição',
+    price: 'Preço'
+  },
+  {
+    id: 5,
+    name: 'Smartphone',
+    image: '/img/laptop.jpg',
+    description: 'Descrição',
+    price: 'Preço'
+  },
+  {
+    id: 6,
+    name: 'Smartphone',
+    image: '/img/laptop.jpg',
+    description: 'Descrição',
+    price: 'Preço'
+  },
+  {
+    id: 7,
+    name: 'Smartphone',
+    image: '/img/laptop.jpg',
+    description: 'Descrição',
+    price: 'Preço'
+  }
+  ,
+  {
+    id: 8,
+    name: 'Smartphone',
+    image: '/img/laptop.jpg',
+    description: 'Descrição',
+    price: 'Preço'
   }
 ])
 </script>
@@ -108,26 +169,25 @@ const populars = ref([
   font-size: 50px;
   font-style: bold;
   color: #c07d33;
-  margin-left: 100px;
+  /* margin-left: 100px; */
   margin-top: 70px;
 }
 .par1{
   color:#000;
-  margin-left: 100px;
+  /* margin-left: 100px; */
   /* text-align: center; */
 }
 .btn1{
-  margin-left: 160px;
+  /* margin-left: 160px; */
   color:#c07d33;
   background-color:"#f3f4f6" ;
   border: 1px solid black;
   height: 40px;
 }
 .img{
-  width: 100px !important;
-  height: 100px !important;
+  width: 100%;
+  height: 300px;
   z-index: 1;
-  margin-top: -200px   ;
 }
 .subt{
   color: #c07d33;
