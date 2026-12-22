@@ -1,7 +1,7 @@
 
 <template>
-  <v-app>
-    <MenuUser/>
+  <v-app class="index">
+    <Menu/>
     <v-main>
       <v-container fluid>
         <v-row>
@@ -86,6 +86,14 @@
                   </v-col>
                 </v-row>
               </v-col>
+              <v-col cols="12" sm="12">
+                <v-card flat class="category mb-2">
+                  <v-card-title class="subt text-center">Avaliações</v-card-title>
+                  <v-btn class="rounded-pill btn2 ga-1">Mais <v-icon icon='mdi mdi-arrow-right-circle'></v-icon></v-btn>
+                </v-card>
+                <Avaliacoes/>
+                
+              </v-col>
             </v-col>
           </v-col>
         </v-row>
@@ -96,11 +104,12 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref } from 'vue';
 
-import MenuUser from '../../components/menu/MenuUser.vue'
-import Footer from '../../components/footer.vue'
-import {cardList} from '../../utils/cardTitle.ts'
+import Menu from '../../components/menu/Menu.vue';
+import Footer from '../../components/footer.vue';
+import {cardList} from '../../utils/cardTitle.ts';
+import Avaliacoes from '../../components/card/avaliacoes.vue';
 
 const tab = ref('telemoveis')
 

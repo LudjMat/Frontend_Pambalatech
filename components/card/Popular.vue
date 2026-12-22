@@ -1,32 +1,44 @@
 <template>
   <v-col cols="12" sm="12" v-for="card in cardList" :key="card.id">
-    <v-card flat class="category mb-2">
-      <v-card-title class="subt text-center">Novidades</v-card-title>
-      <v-btn class="rounded-pill btn2 ga-1">Mais <v-icon icon='mdi mdi-arrow-right-circle'></v-icon></v-btn>
-    </v-card>
-    <v-row justify="center">
-      <v-col v-for="popular in populars" :key="popular.id" cols="12" sm="6" md="3">
-        <v-hover v-slot="{ isHovering, props }">
-          <v-card v-bind="props" class="mx-auto" color="" max-width="400">
-            <v-img :src="popular.image" :aspect-ratio="10 / 9" cover
-            style="border: 1px solid black; border-radius: 5px;">
-            </v-img>
+                <v-card flat class="category mb-2">
+                  <v-card-title class="subt text-center">{{card.title}}</v-card-title>
+                  <v-btn class="rounded-pill btn2 ga-1">Mais <v-icon icon='mdi mdi-arrow-right-circle'></v-icon></v-btn>
+                </v-card>
+                <v-row justify="center">
+                  <v-col v-for="popular in populars.slice(0, card.limit)" :key="popular.id"
+                    cols="12" sm="6" md="3">
+                    <v-hover v-slot="{ isHovering, props }">
+                      <v-card
+                        v-bind="props"
+                        class="mx-auto"
+                        color=""
+                        max-width="400"
+                      >
+                        <v-img
+                          :src="popular.image"
+                          :aspect-ratio="10 / 9"
+                          cover
+                          style="border: 1px solid black; border-radius: 5px;"
+                        >
+                        </v-img>
 
-            <v-card-title>
-              {{ popular.name }}
-            </v-card-title>
-            <v-card-subtitle>
-              {{ popular.description }}
-            </v-card-subtitle>
-            <v-card-text>
-              {{popular.preço}}
-            </v-card-text>
-            <v-btn class="">Comprar</v-btn>
-          </v-card>
-        </v-hover>
-      </v-col>
-    </v-row>
-  </v-col>
+                        <v-card-title>
+                          {{ popular.name }}
+                        </v-card-title>
+                        <v-card-subtitle>
+                          {{ popular.description }}
+                        </v-card-subtitle>
+                        <v-card-text>
+                          {{popular.price}}
+                        </v-card-text>
+                        <v-card class="d-flex justify-center align-center">
+                          <v-btn class="mb-4 rounded-pill text-black" style="border: 1px solid black;" color="#059669">Comprar</v-btn>
+                        </v-card>
+                      </v-card>
+                    </v-hover>
+                  </v-col>
+                </v-row>
+              </v-col>
 </template>
 
 <script setup>
@@ -98,3 +110,85 @@ const populars = ref([
   }
 ])
 </script>
+<style scoped>
+.title1{
+  font-size: 50px;
+  font-style: bold;
+  color: #c07d33;
+  /* margin-left: 100px; */
+  margin-top: 70px;
+}
+.par1{
+  color:#000;
+  /* margin-left: 100px; */
+  /* text-align: center; */
+}
+.btn1{
+  /* margin-left: 160px; */
+  color:#c07d33;
+  background-color:"#f3f4f6" ;
+  border: 1px solid black;
+  height: 40px;
+}
+.img{
+  width: 100%;
+  height: 300px;
+  z-index: 1;
+}
+.subt{
+  color: #c07d33;
+  font-weight: bold;
+  margin-left: 600px;
+  font-size: 24px;
+}
+.category{
+  text-align: center;
+  display: flex;
+  justify-content: center;
+}
+.btn2{
+  height: 30px;
+  margin-left: 500px;
+  color: #c07d33;
+}
+.btn3{
+  background-color: #2c3e50;
+  color: #fff;
+}
+.subt2{
+  color: #c07d33;
+}
+/* .v-card.card1{
+  transition: opacity 0.4s ease-in-out;
+}
+.v-card-card1:not(.on-hover){
+  opacity: 0.6;
+} */
+.show-btns{
+  color: #f3f4f6 !important;
+}
+.top{
+  margin-top: 100%;
+  margin-left: 20px;
+}
+.v-card--reveal{
+  align-items: end;
+  bottom: 0;
+  justify-content: start;
+  opacity: 0.9;
+  position: absolute;
+  width: 100%;
+}
+.ligne1{
+  margin-top: 150px;
+}
+.ligne2{
+  margin-top: 10px;
+  padding: 0 250px 0 250px;
+}
+.imag{
+  width: 100%;
+  height: 300px;
+  margin-top: 30px;
+}
+</style>

@@ -1,6 +1,13 @@
 <template>
   <v-app-bar height="80" color="#2c3e50" scroll-behavior="elevate" id="inpire" class="rounded-b-xl">
-    <v-img class="expl-image"  src="../../public/img/pambalaPreto.jpeg" ></v-img>
+    <div class="brand-container">
+      <v-img
+        src="/img/pambalaPreto.jpeg"
+        width="100%"
+        height="100%"
+        cover
+      />
+    </div>
     <v-spacer></v-spacer>
     <v-menu transition="slide-x-transition">
       <template v-slot:activator="{props}">
@@ -34,21 +41,60 @@
       </template>
     </v-menu>
      <v-text-field class="mr-8 rounded-pill" rounded style="border: 1px solid black;" density="compact" variant="solo" label="Procurar produtos" append-inner-icon="mdi-magnify" single-line hide-details flat></v-text-field>
-    <v-menu transition="slide-x-transition">
-      <template v-slot:activator="{props}">
-        <v-btn class="text-none expl mr-8 btn1 " size='x-large' variant="flat" 
-        v-bind="props">Entrar <v-icon-btn icon="mdi mdi-login"></v-icon-btn></v-btn>
-      </template>
-    </v-menu>
+        <!-- Menu do utilizador -->
+        <v-menu transition="slide-y-transition">
+          <template #activator="{ props }">
+            <v-avatar
+              v-bind="props"
+              size="55"
+              class="profile-avatar mr-4"
+              style="cursor: pointer;"
+            >
+              <v-img
+                src="/img/mulherDesenho.png"
+                cover
+              />
+            </v-avatar>
+          </template>
+
+          <v-list min-width="200">
+            <v-list-item
+              prepend-icon="mdi-account"
+              title="Meu perfil"
+              value="perfil"
+              color="#c07d33"
+            />
+
+            <v-list-item
+              prepend-icon="mdi-cog"
+              title="Definições"
+              value="definicoes"
+              color="#c07d33"
+            />
+
+            <v-list-item
+              prepend-icon="mdi-shopping"
+              title="Meus pedidos"
+              value="pedidos"
+              color="#c07d33"
+            />
+
+            <v-divider />
+
+            <v-list-item
+              prepend-icon="mdi-logout"
+              title="Terminar sessão"
+              value="logout"
+              color="#c07d33" to="/"
+            />
+          </v-list>
+        </v-menu>
   </v-app-bar>
 </template>
 
-<script>
-  export default{
-
-  }
+<script setup>
 </script>
-<style scope>
+<style scoped>
 .expl{
   color: #c07d33;
   border: 3px solid #c07d33;
@@ -58,6 +104,20 @@
   border-radius: 15px;
 }
 
-/* .rounded-pill{
-} */
+.brand-container {
+  width: 70px;
+  height: 70px;
+  min-width: 70px;
+  flex: 0 0 65px;
+
+  border-radius: 50%;
+  overflow: hidden;
+  margin-left: 15px;
+}
+.profile-avatar {
+  border: 2px solid #c07d33;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
 </style>

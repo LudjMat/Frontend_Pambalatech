@@ -1,30 +1,77 @@
-
 <template>
-  <v-app>
-    <v-app-bar color="blue" height="60" border="2px solid black">
-      <v-img rounded-circle w-50 h-50 src="../../img/logo_pambalatech_fundo_branco.png"></v-img>
-      <v-btn>Inicio</v-btn>
-      <v-btn>Catálogo</v-btn>
-      <v-btn>Productos</v-btn>
-      <v-btn>Serviços</v-btn>
-      <v-btn>Sobre</v-btn>
-      <v-card-text>
-        <v-text-field rounded h-25:loading="loading"
-3        append-inner-icon="mdi-magnify"
-        density="compact"
-        label=""
-        variant="solo"
-        hide-details
-        single-line
-        width="300"
-        >
-          
-        </v-text-field>
-      </v-card-text>
-      <v-btn border-md>
-        Comprar
-        <v-icon icon="mdi-cart"></v-icon>
-      </v-btn>
-    </v-app-bar>
-  </v-app>
+  <v-app-bar height="80" color="#2c3e50" scroll-behavior="elevate" id="inpire" class="rounded-b-xl">
+    <div class="brand-container">
+      <v-img
+        src="/img/pambalaPreto.jpeg"
+        width="100%"
+        height="100%"
+        cover
+      />
+    </div>
+    <v-spacer></v-spacer>
+    <v-menu transition="slide-x-transition">
+      <template v-slot:activator="{props}">
+        <v-btn class="text-none expl mr-8 rounded-pill" size='x-large' variant="flat" v-bind="props">Ínicio</v-btn>
+      </template>
+    </v-menu>
+    <v-menu transition="slide-x-transition">
+      <template v-slot:activator="{props}">
+        <v-btn class="text-none expl mr-8 rounded-pill" size='x-large' variant="flat" v-bind="props">Catálogo</v-btn>
+      </template>
+    </v-menu>
+    <v-menu transition="slide-x-transition">
+      <template v-slot:activator="{props}">
+        <v-btn class="text-none expl mr-8 rounded-pill" size='x-large' variant="flat" v-bind="props">Produtos</v-btn>
+      </template>
+      <v-list>
+        <v-list-item>
+          <v-list-item-title>Mais vendidos</v-list-item-title>
+          <v-list-item-title>Recomendacoes</v-list-item-title>
+        </v-list-item>
+      </v-list>
+    </v-menu>
+    <v-menu transition="slide-x-transition">
+      <template v-slot:activator="{props}">
+        <v-btn class="text-none expl mr-8 rounded-pill" size='x-large' variant="flat" v-bind="props">Serviços</v-btn>
+      </template>
+    </v-menu>
+    <v-menu transition="slide-x-transition">
+      <template v-slot:activator="{props}">
+        <v-btn class="text-none expl mr-8 rounded-pill " size='x-large' variant="flat" v-bind="props">Sobre</v-btn>
+      </template>
+    </v-menu>
+     <v-text-field class="mr-8 rounded-pill" rounded style="border: 1px solid black;" density="compact" variant="solo" label="Procurar produtos" append-inner-icon="mdi-magnify" single-line hide-details flat></v-text-field>
+    <v-menu transition="slide-x-transition">
+      <template v-slot:activator="{props}">
+        <v-btn class="text-none expl mr-8 btn1 " size='x-large' variant="flat" 
+        v-bind="props" to="/login" >Entrar <v-icon-btn icon="mdi mdi-login"></v-icon-btn></v-btn>
+      </template>
+    </v-menu>
+  </v-app-bar>
 </template>
+
+<script>
+</script>
+<style scope>
+.expl{
+  color: #c07d33;
+  border: 3px solid #c07d33;
+
+}
+.btn1{
+  border-radius: 15px;
+}
+
+.brand-container {
+  width: 70px;
+  height: 70px;
+  min-width: 70px;
+  flex: 0 0 65px;
+
+  border-radius: 50%;
+  overflow: hidden;
+  margin-left: 15px;
+}
+/* .rounded-pill{
+} */
+</style>

@@ -1,5 +1,5 @@
 <template>
-  <v-container>
+  <v-container class="login">
     <v-row align="center" justify="center">
       <v-col cols="12" sm="12">
         <v-card class="elevation-6 mt-10">
@@ -21,16 +21,16 @@
                     <v-row align="center" justify="center">
                       <v-col cols="12" sm="10">
                         <v-text-field label="Email" autocomplete="false" class="btn mt-10" ></v-text-field>
-                        <v-text-field label="Password" autocomplete="false" type="password" class="btn mt-4 mb-4"></v-text-field>
+                        <v-text-field label="Palavra-passe" autocomplete="false" type="password" class="btn mt-4 mb-4"></v-text-field>
                         <v-row>
                           <v-col cols="12" sm="7">
                             <v-checkbox label="Lembre-me" class="mt-n1" color="#2c3e50"></v-checkbox>
                           </v-col>
-                          <v-col cols="12" sm="5">
-                            <span class="caption blue--text">Esqueceu a password?</span>
+                          <v-col cols="12" sm="4">
+                            <span class="caption blue--text">Esqueceu a palavra-passe?</span>
                           </v-col>
                         </v-row>
-                        <v-btn color="#2c3e50" dark block tile class="rounded-pill text-capitalize">
+                        <v-btn color="#2c3e50" dark block tile class="rounded-pill text-capitalize" to="/accessCode">
                           Entrar
                         </v-btn>
                         <h5 class="text-center black--text mt-4 mb-3 ">Não possui uma conta?</h5>
@@ -38,18 +38,17 @@
                           <h5 class="text-center black--text font-bold mt-4 mb-3 cursor-pointer" @click="step=2">Registar agora</h5>
                         
                         <div class="d-flex justify-space-evenly align-center mx-10 mb-10">
-                          <v-btn depressed outlined color="grey">
+                          <v-btn depressed outlined >
                             <v-icon color="red">
                               mdi-google</v-icon>
                           </v-btn>
-                          <v-btn depressed outlined color="grey">
+                          <v-btn depressed outlined >
                             <v-icon color="#FFC107,#F44336, #9C27B0">mdi-instagram</v-icon>
                           </v-btn>
-                          <v-btn outlined depressed color="grey">
+                          <v-btn outlined depressed>
                             <v-icon color="blue">mdi-facebook</v-icon>
                           </v-btn>
                         </div>
-                        <h6  class="text-sm text-center font-bold underline mt-4" >Termos de uso e serviço</h6>
 
                       </v-col>
                     </v-row>
@@ -67,17 +66,15 @@
                     <v-row align="center" justify="center">
                       <v-col cols="12" sm="10">
                         <v-col cols="12" sm="12" class="d-flex justify-center align-center ga-2">
-                          <v-text-field label="Name" autocomplete="false" class="btn" ></v-text-field>
-                          <v-text-field label="Phone Number" autocomplete="false" class="btn" ></v-text-field>
+                          <v-text-field label="Nome" autocomplete="false" class="btn" ></v-text-field>
+                          <v-text-field label="Número de telefone" autocomplete="false" class="btn" ></v-text-field>
                         </v-col>
                         <v-col cols="12" sm="12" class="d-flex justify-center align-center ga-2">
                           <v-text-field label="Email" autocomplete="false" type="email" class="btn" ></v-text-field>
-                          <v-file-input label="Foto"  v-model="profileImage" accept="image/*"
-                          prepend-icon="mdi-camera" variant="outlined" show-size class="w-5 btn" hide-details/>
                         </v-col>
                          <v-col cols="12" sm="12" class="d-flex justify-center align-center ga-2">
-                          <v-text-field label="Password" autocomplete="false" type="password" class="btn"></v-text-field>
-                          <v-text-field label="Confirmar Password" autocomplete="false" type="password" class="btn"></v-text-field>
+                          <v-text-field label="Palavra-passe" autocomplete="false" type="password" class="btn"></v-text-field>
+                          <v-text-field label="Confirmar palavra-passe" autocomplete="false" type="password" class="btn"></v-text-field>
                         </v-col>
                         <v-col cols="12" sm="12" class="d-flex justify-center align-center ga-2">
                             <v-text-field label="Matricula" autocomplete="false" class="btn" ></v-text-field>
@@ -117,7 +114,7 @@
                 <v-col cols="12" sm="6" class="bg-[#2c3e50] rounded-bs-circle">
                   <div style="padding: 180px 0; align-items: center; display: flex; justify-content: center;">
                     <v-card class="bg-[#f3f4f6]" style="height: 250px; width: 250px;">
-                      <!-- <v-img src="../../public/img/logo_pambalatech_fundo_preto.png"></v-img> -->
+                      <v-img src="../../public/img/logo_pambalatech_fundo_preto.png"></v-img>
                     </v-card>
                   </div>
                   <h6  class="text-sm text-end mr-3" style="color: #c07d33;">@2026 Pambalatech</h6>

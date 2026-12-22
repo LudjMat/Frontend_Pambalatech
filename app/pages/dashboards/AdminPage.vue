@@ -13,5 +13,5 @@
   </v-app>
 </template>
 <script setup>
-import NavBar from '@/components/menu/NavBar.vue'
+import NavBar from '../../../components/menu/NavBar.vue'
 </script>

@@ -14,9 +14,9 @@ export const cardList: Card[]=[
     title: 'Mais Vendidos',
     limit: 8
   },
-  {
-    id:3,
-    title: 'Avaliações',
-    limit: 2
-  }
+  // {
+  //   id:3,
+  //   title: 'Avaliações',
+  //   limit: 2
+  // }
 ]
