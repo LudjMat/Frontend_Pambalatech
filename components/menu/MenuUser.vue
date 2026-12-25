@@ -11,33 +11,38 @@
     <v-spacer></v-spacer>
     <v-menu transition="slide-x-transition">
       <template v-slot:activator="{props}">
-        <v-btn class="text-none expl mr-8 rounded-pill" size='x-large' variant="flat" v-bind="props">Ínicio</v-btn>
+        <v-btn to="/LandingPage" class="text-none expl mr-8 rounded-pill" variant="flat" v-bind="props">Ínicio</v-btn>
       </template>
     </v-menu>
     <v-menu transition="slide-x-transition">
       <template v-slot:activator="{props}">
-        <v-btn class="text-none expl mr-8 rounded-pill" size='x-large' variant="flat" v-bind="props">Catálogo</v-btn>
+        <v-btn to="/Catalogue" class="text-none expl mr-8 rounded-pill" variant="flat" v-bind="props">Catálogo</v-btn>
       </template>
     </v-menu>
     <v-menu transition="slide-x-transition">
       <template v-slot:activator="{props}">
-        <v-btn class="text-none expl mr-8 rounded-pill" size='x-large' variant="flat" v-bind="props">Produtos</v-btn>
+        <v-btn class="text-none expl mr-8 rounded-pill" variant="flat" v-bind="props">Produtos</v-btn>
       </template>
       <v-list>
         <v-list-item>
-          <v-list-item-title>Mais vendidos</v-list-item-title>
-          <v-list-item-title>Recomendacoes</v-list-item-title>
+          <v-list-item-title to="/product/mostSeller">Mais vendidos</v-list-item-title>
+          <v-list-item-title to="/product/recommendations">Recomendacoes</v-list-item-title>
         </v-list-item>
       </v-list>
     </v-menu>
     <v-menu transition="slide-x-transition">
       <template v-slot:activator="{props}">
-        <v-btn class="text-none expl mr-8 rounded-pill" size='x-large' variant="flat" v-bind="props">Serviços</v-btn>
+        <v-btn to="/Services" class="text-none expl mr-8 rounded-pill" variant="flat" v-bind="props">Serviços</v-btn>
       </template>
     </v-menu>
     <v-menu transition="slide-x-transition">
       <template v-slot:activator="{props}">
-        <v-btn class="text-none expl mr-8 rounded-pill " size='x-large' variant="flat" v-bind="props">Sobre</v-btn>
+        <v-btn to="/Auctions" class="text-none expl mr-8 rounded-pill" variant="flat" v-bind="props">Leilões</v-btn>
+      </template>
+    </v-menu>
+    <v-menu transition="slide-x-transition">
+      <template v-slot:activator="{props}">
+        <v-btn to="/About" class="text-none expl mr-8 rounded-pill " variant="flat" v-bind="props">Sobre</v-btn>
       </template>
     </v-menu>
      <v-text-field class="mr-8 rounded-pill" rounded style="border: 1px solid black;" density="compact" variant="solo" label="Procurar produtos" append-inner-icon="mdi-magnify" single-line hide-details flat></v-text-field>
@@ -62,21 +67,21 @@
               prepend-icon="mdi-account"
               title="Meu perfil"
               value="perfil"
-              color="#c07d33"
+              color="#c07d33" to="/Profile"
             />
 
             <v-list-item
               prepend-icon="mdi-cog"
               title="Definições"
               value="definicoes"
-              color="#c07d33"
+              color="#c07d33" to="/Settings"
             />
 
             <v-list-item
               prepend-icon="mdi-shopping"
               title="Meus pedidos"
               value="pedidos"
-              color="#c07d33"
+              color="#c07d33" to="Orders"
             />
 
             <v-divider />
@@ -98,7 +103,9 @@
 .expl{
   color: #c07d33;
   border: 3px solid #c07d33;
-
+  height: 30px;
+  min-height: 40px !important;
+  font-size: large;
 }
 .btn1{
   border-radius: 15px;

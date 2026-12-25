@@ -11,17 +11,17 @@
     <v-spacer></v-spacer>
     <v-menu transition="slide-x-transition">
       <template v-slot:activator="{props}">
-        <v-btn class="text-none expl mr-8 rounded-pill" size='x-large' variant="flat" v-bind="props">Ínicio</v-btn>
+        <v-btn class="text-none expl mr-8 rounded-pill" variant="flat" v-bind="props">Ínicio</v-btn>
       </template>
     </v-menu>
     <v-menu transition="slide-x-transition">
       <template v-slot:activator="{props}">
-        <v-btn class="text-none expl mr-8 rounded-pill" size='x-large' variant="flat" v-bind="props">Catálogo</v-btn>
+        <v-btn class="text-none expl mr-8 rounded-pill"  variant="flat" v-bind="props">Catálogo</v-btn>
       </template>
     </v-menu>
     <v-menu transition="slide-x-transition">
       <template v-slot:activator="{props}">
-        <v-btn class="text-none expl mr-8 rounded-pill" size='x-large' variant="flat" v-bind="props">Produtos</v-btn>
+        <v-btn class="text-none expl mr-8 rounded-pill" variant="flat" v-bind="props">Produtos</v-btn>
       </template>
       <v-list>
         <v-list-item>
@@ -32,12 +32,17 @@
     </v-menu>
     <v-menu transition="slide-x-transition">
       <template v-slot:activator="{props}">
-        <v-btn class="text-none expl mr-8 rounded-pill" size='x-large' variant="flat" v-bind="props">Serviços</v-btn>
+        <v-btn class="text-none expl mr-8 rounded-pill" variant="flat" v-bind="props">Serviços</v-btn>
       </template>
     </v-menu>
     <v-menu transition="slide-x-transition">
       <template v-slot:activator="{props}">
-        <v-btn class="text-none expl mr-8 rounded-pill " size='x-large' variant="flat" v-bind="props">Sobre</v-btn>
+        <v-btn class="text-none expl mr-8 rounded-pill" variant="flat" v-bind="props">Leilões</v-btn>
+      </template>
+    </v-menu>
+    <v-menu transition="slide-x-transition">
+      <template v-slot:activator="{props}">
+        <v-btn class="text-none expl mr-8 rounded-pill " variant="flat" v-bind="props">Sobre</v-btn>
       </template>
     </v-menu>
      <v-text-field class="mr-8 rounded-pill" rounded style="border: 1px solid black;" density="compact" variant="solo" label="Procurar produtos" append-inner-icon="mdi-magnify" single-line hide-details flat></v-text-field>
@@ -104,7 +109,9 @@
 .expl{
   color: #c07d33;
   border: 3px solid #c07d33;
-
+  height: 30px;
+  min-height: 40px !important;
+  font-size: large;
 }
 .btn1{
   border-radius: 15px;
