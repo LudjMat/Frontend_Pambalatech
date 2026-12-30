@@ -6,11 +6,11 @@
                 </v-card>
                 <v-row justify="center">
                   <v-col v-for="popular in populars.slice(0, card.limit)" :key="popular.id"
-                    cols="12" sm="6" md="3">
+                    cols="12" sm="6" md="4" lg="3" class="popular-col">
                     <v-hover v-slot="{ isHovering, props }">
                       <v-card
                         v-bind="props"
-                        class="mx-auto"
+                        class="mx-auto popular-card"
                         color=""
                         max-width="400"
                       >
@@ -32,163 +32,111 @@
                           {{popular.price}}
                         </v-card-text>
                         <v-card class="d-flex justify-center align-center">
-                          <v-btn class="mb-4 rounded-pill text-black" style="border: 1px solid black;" color="#059669">Comprar</v-btn>
+                          <v-btn
+                            class="mb-4 rounded-pill text-black"
+                            style="border: 1px solid black;"
+                            color="#059669"
+                            @click="handleBuy(popular)"
+                          >
+                            Comprar
+                          </v-btn>
+                          <v-btn
+                            class="mb-4 rounded-pill text-[#c07d33]"
+                            style="border: 1px solid black;"
+                            
+                            @click="handleBuy(popular)"
+                          >
+                            Ver detalhes
+                          </v-btn>
                         </v-card>
                       </v-card>
                     </v-hover>
                   </v-col>
                 </v-row>
               </v-col>
+
+  <v-snackbar
+    v-model="snackbar"
+    color="#2c3e50"
+    timeout="2500"
+    location="bottom"
+  >
+    {{ notificationMessage }}
+  </v-snackbar>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
-import MenuUser from '../../components/menu/MenuUser.vue'
-import Footer from '../../components/footer.vue'
 import { cardList } from '../../utils/cardTitle.ts'
+import { getHomeProducts } from '~/utils/products'
+
+const route = useRoute()
+const router = useRouter()
+const { role, user, isAuthenticated } = useAuth()
 
 const tab = ref('telemoveis')
+const snackbar = ref(false)
+const notificationMessage = ref('')
 
-const populars = ref([
-  {
-    id: 1,
-    name: 'Laptop',
-    image: '/img/laptop.jpg',
-    description: 'Descrição',
-    preço: 'Preço'
-  },
-  {
-    id: 2,
-    name: 'Computador',
-    image: '/img/laptop.jpg',
-    description: 'Descrição',
-    price: 'Preço'
-  },
-  {
-    id: 3,
-    name: 'Smartphone',
-    image: '/img/laptop.jpg',
-    description: 'Descrição',
-    price: 'Preço'
-  },
-  {
-    id: 4,
-    name: 'Smartphone',
-    image: '/img/laptop.jpg',
-    description: 'Descrição',
-    price: 'Preço'
-  },
-  {
-    id: 5,
-    name: 'Smartphone',
-    image: '/img/laptop.jpg',
-    description: 'Descrição',
-    price: 'Preço'
-  },
-  {
-    id: 6,
-    name: 'Smartphone',
-    image: '/img/laptop.jpg',
-    description: 'Descrição',
-    price: 'Preço'
-  },
-  {
-    id: 7,
-    name: 'Smartphone',
-    image: '/img/laptop.jpg',
-    description: 'Descrição',
-    price: 'Preço'
+const populars = computed(() => getHomeProducts(role.value, user.value?.id))
+
+function handleBuy(product) {
+  if (!isAuthenticated.value) {
+    router.push({
+      path: '/Login',
+      query: { redirect: route.fullPath }
+    })
+    return
   }
-  ,
-  {
-    id: 8,
-    name: 'Smartphone',
-    image: '/img/laptop.jpg',
-    description: 'Descrição',
-    price: 'Preço'
-  }
-])
+
+  notificationMessage.value = `${product.name} seleccionado.`
+  snackbar.value = true
+}
 </script>
 <style scoped>
-.title1{
-  font-size: 50px;
-  font-style: bold;
-  color: #c07d33;
-  /* margin-left: 100px; */
-  margin-top: 70px;
+.popular-col {
+  display: flex;
 }
-.par1{
-  color:#000;
-  /* margin-left: 100px; */
-  /* text-align: center; */
-}
-.btn1{
-  /* margin-left: 160px; */
-  color:#c07d33;
-  background-color:"#f3f4f6" ;
-  border: 1px solid black;
-  height: 40px;
-}
-.img{
+
+.popular-card {
   width: 100%;
-  height: 300px;
-  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
-.subt{
+
+.subt {
   color: #c07d33;
-  font-weight: bold;
-  margin-left: 600px;
+  font-weight: 700;
   font-size: 24px;
+  margin: 0;
+  padding: 8px 16px;
+  white-space: normal;
 }
-.category{
+
+.category {
   text-align: center;
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+  gap: 12px;
 }
-.btn2{
-  height: 30px;
-  margin-left: 500px;
+
+.btn2 {
+  min-height: 34px;
+  height: auto;
   color: #c07d33;
 }
-.btn3{
-  background-color: #2c3e50;
-  color: #fff;
-}
-.subt2{
-  color: #c07d33;
-}
-/* .v-card.card1{
-  transition: opacity 0.4s ease-in-out;
-}
-.v-card-card1:not(.on-hover){
-  opacity: 0.6;
-} */
-.show-btns{
-  color: #f3f4f6 !important;
-}
-.top{
-  margin-top: 100%;
-  margin-left: 20px;
-}
-.v-card--reveal{
-  align-items: end;
-  bottom: 0;
-  justify-content: start;
-  opacity: 0.9;
-  position: absolute;
-  width: 100%;
-}
-.ligne1{
-  margin-top: 150px;
-}
-.ligne2{
-  margin-top: 10px;
-  padding: 0 250px 0 250px;
-}
-.imag{
-  width: 100%;
-  height: 300px;
-  margin-top: 30px;
+
+@media (max-width: 600px) {
+  .subt {
+    font-size: 21px;
+  }
+
+  .category {
+    gap: 6px;
+  }
 }
 </style>

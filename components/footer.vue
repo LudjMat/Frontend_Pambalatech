@@ -8,11 +8,11 @@
           <!-- Logótipo e descrição -->
           <v-col cols="12" sm="6" md="3" class="footer-brand">
             <v-img
-              src="/img/pambalaPreto.jpeg"
+              src="/img/logo_pambalatech_fundo_branco.png"
               width="65"
               height="65"
-              cover
-              class="rounded-circle mb-3"
+              alt="PambalaTech"
+              class="footer-logo mb-3"
             />
 
             <p class="footer-description">
@@ -41,15 +41,17 @@
             <div class="d-flex flex-wrap ga-2 mt-3">
               <v-btn
                 v-for="social in socials"
-                :key="social.icon"
-                :icon="social.icon"
+                :key="social.name"
+                icon
                 variant="text"
-                color="black"
                 size="small"
                 :href="social.url"
                 target="_blank"
+                rel="noopener noreferrer"
                 :aria-label="social.name"
-              />
+              >
+                <SocialIcon :name="social.name.toLowerCase()" :size="22" />
+              </v-btn>
             </div>
           </v-col>
 
@@ -83,6 +85,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import SocialIcon from './SocialIcon.vue'
 
 const email = ref('')
 
@@ -97,22 +100,18 @@ const categories = [
 const socials = [
   {
     name: 'Google',
-    icon: 'mdi-google',
     url: 'https://google.com'
   },
   {
     name: 'Facebook',
-    icon: 'mdi-facebook',
     url: 'https://facebook.com'
   },
   {
     name: 'Instagram',
-    icon: 'mdi-instagram',
     url: 'https://instagram.com'
   },
   {
     name: 'WhatsApp',
-    icon: 'mdi-whatsapp',
     url: 'https://whatsapp.com'
   }
 ]
@@ -174,5 +173,9 @@ function subscribe() {
     margin-left: auto;
     margin-right: auto;
   }
+}
+
+.footer-logo :deep(.v-img__img) {
+  object-fit: contain;
 }
 </style>

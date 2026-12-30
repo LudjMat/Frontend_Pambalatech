@@ -10,7 +10,7 @@
       <v-hover v-slot="{ isHovering, props }">
         <v-card
           v-bind="props"
-          class="mx-auto d-flex align-center pa-3"
+          class="mx-auto d-flex align-center pa-3 review-card"
           max-width="400"
         >
           <div class="avatar-container">
@@ -22,12 +22,12 @@
             />
           </div>
 
-          <div>
-            <v-card-title>
+          <div class="review-content">
+            <v-card-title class="text-wrap">
               {{ avpopular.Username }}
             </v-card-title>
 
-            <v-card-subtitle>
+            <v-card-subtitle class="text-wrap">
               {{ avpopular.Userdescription }}
             </v-card-subtitle>
 
@@ -84,6 +84,31 @@ const avpopulars = ref([
 </script>
 
 <style scoped>
+.review-card {
+  height: 100%;
+  gap: 12px;
+}
+
+.review-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.review-content :deep(.v-card-title) {
+  font-size: 1.05rem;
+  white-space: normal;
+  line-height: 1.3;
+  padding: 6px 0;
+}
+
+.review-content :deep(.v-card-subtitle) {
+  padding: 0 0 6px;
+}
+
+.review-content :deep(.v-card-text) {
+  padding: 4px 0;
+}
+
 .avatar-container {
   width: 80px;
   height: 80px;
@@ -92,5 +117,14 @@ const avpopulars = ref([
   border-radius: 50%;
   overflow: hidden;
   border: 1px solid #333;
+}
+
+@media (max-width: 400px) {
+  .avatar-container {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    flex-basis: 60px;
+  }
 }
 </style>
